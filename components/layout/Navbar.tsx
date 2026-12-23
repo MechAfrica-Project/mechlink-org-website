@@ -7,6 +7,7 @@ import { Menu, X } from "lucide-react";
 import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useContact } from "../context/ContactContext";
+import { FestiveLightLine, useFestiveMessage } from "../festive/FestiveSeason";
 
 const navLinks = [
   { name: "MechAfrica", href: "#product" },
@@ -29,6 +30,7 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState("hero");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { openContact } = useContact();
+  const festiveMessage = useFestiveMessage();
 
   // Prevent scrolling when mobile menu is open
   useEffect(() => {
@@ -57,7 +59,8 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
-  const contextMessage = sectionMessages[activeSection] ?? "";
+  const contextMessage =
+    (activeSection === "hero" && festiveMessage) || (sectionMessages[activeSection] ?? "");
 
   return (
     <nav className="fixed top-0 w-full bg-void/65 backdrop-blur-3xl border-b border-white/5 z-50 transition-all duration-300">
@@ -76,7 +79,7 @@ export default function Navbar() {
         <div className="hidden xl:flex flex-1 justify-center px-4 overflow-hidden pointer-events-none select-none">
           <AnimatePresence mode="wait">
             <motion.span
-              key={activeSection}
+              key={contextMessage}
               className="text-[11px] uppercase tracking-[0.22em] text-silver/70 font-medium whitespace-nowrap"
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
@@ -126,6 +129,8 @@ export default function Navbar() {
           {isMobileMenuOpen ? <X className="w-6 h-6" strokeWidth={2} /> : <Menu className="w-6 h-6" strokeWidth={2} />}
         </button>
       </div>
+
+      <FestiveLightLine />
 
       {/* Mobile Menu Overlay */}
       <AnimatePresence>
