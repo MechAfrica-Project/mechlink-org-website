@@ -19,7 +19,7 @@ export async function POST(req: Request) {
 
     // 0. Persist the submission first, so a lead is never lost even if email/webhook
     // delivery below fails or isn't configured.
-    await prisma.contactSubmission.create({
+    const submission = await prisma.contactSubmission.create({
       data: {
         name,
         email,
@@ -66,13 +66,21 @@ export async function POST(req: Request) {
     // Only attempt to send if we have a key (prevents crashing if user hasn't set it yet)
     if (process.env.RESEND_API_KEY) {
       const resend = new Resend(process.env.RESEND_API_KEY);
-      await resend.emails.send({
+      const { error: emailError } = await resend.emails.send({
         from: `MechLink <${fromEmail}>`,
         to: [toEmail],
         subject: `New Lead: ${name} (${context?.[0] || 'Project Inquiry'})`,
         replyTo: email,
         html: emailHtml,
       });
+
+      // Resend returns errors instead of throwing them. The message is already saved,
+      // so the visitor still gets a success response, but a missed alert must show in the logs.
+      if (emailError) {
+        console.error(
+          `Contact alert email not sent for submission ${submission.id}: ${emailError.name} - ${emailError.message}`
+        );
+      }
     } else {
       console.log("No RESEND_API_KEY found. Skipping email send. Payload would have been:", emailHtml);
     }
