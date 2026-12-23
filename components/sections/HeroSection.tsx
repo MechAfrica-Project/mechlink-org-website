@@ -5,6 +5,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { Button } from "../ui/Button";
 import { useContact } from "../context/ContactContext";
 import IsometricMockupGrid from "../ui/IsometricMockupGrid";
+import { FestiveLanterns } from "../festive/FestiveSeason";
 
 export default function HeroSection() {
   const { openContact } = useContact();
@@ -36,6 +37,8 @@ export default function HeroSection() {
           breakpoint (it shifts right at sm+), so guarantee contrast here without touching
           the collage's tuned per-breakpoint positioning. */}
       <div className="absolute inset-0 z-10 bg-gradient-to-r from-void via-void/85 to-transparent sm:hidden" />
+
+      <FestiveLanterns />
 
       {/* ── HERO CONTENT ── */}
       <motion.div

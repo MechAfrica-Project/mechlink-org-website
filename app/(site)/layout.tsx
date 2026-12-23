@@ -4,6 +4,7 @@ import AmbientMouseGlow from "@/components/ui/AmbientMouseGlow";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { ContactProvider } from "@/components/context/ContactContext";
 import { ContactOverlay } from "@/components/ui/ContactOverlay";
+import { FestiveSeason } from "@/components/festive/FestiveSeason";
 
 // Public pages read admin-managed content (team, site settings, product) from
 // the shared DB. Without this they are prerendered once at build time and never
@@ -28,6 +29,7 @@ export default function SiteLayout({
         </main>
         <Footer />
 
+        <FestiveSeason />
         <ContactOverlay />
       </ContactProvider>
     </SmoothScrollProvider>
